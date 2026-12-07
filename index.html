@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raj Chandegara Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: left-aligned editorial column. Hero pairs the name with a small "query the portfolio" panel that retrieves real chunks of the page, the way a RAG system would. */
+:root {
+  --bg: #F4F1FB;
+  --surface: #FFFFFF;
+  --ink: #2A2540;
+  --muted: #655F80;
+  --line: #DFD8F0;
+  --accent: #6A58C8;
+  --accent-ink: #FFFFFF;
+  --mark: #CFF2E3;
+  --mark-ink: #0F3D2E;
+  --p1: #FCE6E2;
+  --p2: #DCF2E9;
+  --p3: #E2E8FB;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17141F; --surface: #201C2B; --ink: #EDE9F7; --muted: #A39DBA; --line: #322C42;
+    --accent: #B7A9FF; --accent-ink: #17141F; --mark: #2B4F42; --mark-ink: #CFF2E3;
+    --p1: #3A2B33; --p2: #223B33; --p3: #272F4B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17141F; --surface: #201C2B; --ink: #EDE9F7; --muted: #A39DBA; --line: #322C42;
+  --accent: #B7A9FF; --accent-ink: #17141F; --mark: #2B4F42; --mark-ink: #CFF2E3;
+  --p1: #3A2B33; --p2: #223B33; --p3: #272F4B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* nav */
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; padding-block: 20px; border-bottom: 1px solid var(--line); }
+nav .mark { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; }
+nav ul a { color: var(--muted); text-decoration: none; font-size: 14px; }
+nav ul a:hover { color: var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px 56px; padding-block: 64px 56px; align-items: start; }
+.hero h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 700; letter-spacing: -0.03em; }
+.hero .role { margin-top: 16px; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+.hero .lede { margin-top: 20px; font-size: 18px; max-width: 34em; }
+.hero .meta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted); }
+.hero .meta span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+
+/* query panel */
+.ask { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; }
+.ask .head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ask form { display: flex; gap: 8px; margin-top: 12px; }
+.ask input[type="text"] { flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.ask button[type="submit"] { font: inherit; font-weight: 600; font-size: 14px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 10px 16px; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chips button { font: inherit; font-size: 13px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.chips button:hover { color: var(--ink); border-color: var(--muted); }
+.results { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.results li { border-top: 1px solid var(--line); padding-top: 10px; }
+.results .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.results .score { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.results .bar { width: 56px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.results .bar i { display: block; height: 100%; background: var(--accent); }
+.results p { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+mark { background: var(--mark); color: var(--mark-ink); padding: 0 2px; border-radius: 2px; }
+.ask .note { margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+/* sections */
+section { padding-block: 48px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.02em; }
+
+.projects { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card:nth-child(1) { grid-column: span 4; }
+.card:nth-child(2) { grid-column: span 2; }
+.card:nth-child(3) { grid-column: span 6; }
+.card:nth-child(1) { background: var(--p1); }
+.card:nth-child(2) { background: var(--p2); }
+.card:nth-child(3) { background: var(--p3); }
+.card h3 { font-size: 22px; letter-spacing: -0.01em; }
+.card p { color: var(--muted); max-width: 46em; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.tags span { font-family: var(--font-mono); font-size: 12px; padding: 2px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; color: var(--ink); }
+
+.rows { display: grid; }
+.xrow { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 32px; padding-block: 20px; border-top: 1px solid var(--line); }
+.xrow:first-child { border-top: 0; padding-top: 0; }
+.xrow .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding-top: 4px; }
+.xrow h3 { font-size: 20px; }
+.xrow .org { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.xrow ul { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+
+.skills { display: grid; gap: 0; }
+.skills .xrow { padding-block: 14px; }
+.skills .xrow:first-child { padding-top: 0; }
+.skills p { overflow-wrap: anywhere; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.edu { display: grid; gap: 14px; }
+.edu div { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.edu strong { font-weight: 600; }
+.edu span { color: var(--muted); font-size: 14px; }
+.certs { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+.contact-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 20px; font-family: var(--font-display); }
+.contact-line button { font: inherit; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.contact-line button:hover { border-color: var(--muted); }
+.contact-line .email { overflow-wrap: anywhere; user-select: all; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 40px 40px; }
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .card:nth-child(n) { grid-column: auto; }
+  .xrow { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Sections">
+    <a class="mark" href="#top">Raj Chandegara</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <h1>Raj Chandegara</h1>
+      <p class="role">AI / ML engineer intern</p>
+      <p class="lede" data-chunk="About">Final-year B.Tech student in Artificial Intelligence at Parul University, Vadodara. I build RAG pipelines and LLM chatbots in Python, and I support the networks and systems they run on. CGPA 8.0 out of 10.</p>
+      <div class="meta">
+        <span>Vadodara, Gujarat, India</span>
+        <span>Looking for AI/ML roles</span>
+      </div>
+    </div>
+
+    <div class="ask" aria-labelledby="ask-title">
+      <div class="head">
+        <span class="label" id="ask-title">Query this portfolio</span>
+        <span class="label">retrieval demo</span>
+      </div>
+      <form id="ask-form" autocomplete="off">
+        <label for="q" class="label" style="position:absolute;left:-9999px">Question</label>
+        <input type="text" id="q" value="rag" placeholder="Try: networking, android, where he studies">
+        <button type="submit">Search</button>
+      </form>
+      <div class="chips" id="chips">
+        <button type="button">rag</button>
+        <button type="button">networking</button>
+        <button type="button">python</button>
+        <button type="button">education</button>
+      </div>
+      <ol class="results" id="results" aria-live="polite"></ol>
+      <p class="note">Plain keyword matching over the text of this page, run in your browser. No model, no server.</p>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="sec-head"><span class="label">Selected work</span><h2>Projects</h2></div>
+    <div class="projects">
+      <article class="card" data-chunk="Project: ALUMININET">
+        <h3>ALUMININET</h3>
+        <p>An application for university alumni, built and deployed as my final-year thesis at Parul University.</p>
+        <div class="tags"><span>Thesis project</span><span>Deployed</span></div>
+      </article>
+      <article class="card" data-chunk="Project: Document Q&amp;A with RAG">
+        <h3>Document Q&amp;A with RAG</h3>
+        <p>A custom retrieval-augmented generation system for answering questions from documents, built during my DecodeLabs internship.</p>
+        <div class="tags"><span>Python</span><span>Embeddings</span><span>Vector DB</span><span>Prompt engineering</span></div>
+      </article>
+      <article class="card" data-chunk="Project: EV Fleet Management app">
+        <h3>EV Fleet Management app</h3>
+        <p>A mobile app for managing electric-vehicle fleets, assigned to me as an intern project at DecodeLabs.</p>
+        <div class="tags"><span>React Native</span><span>Expo</span><span>Node.js</span><span>Express</span><span>MySQL</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="label">Where I have worked</span><h2>Experience</h2></div>
+    <div class="rows">
+      <div class="xrow" data-chunk="Experience: DecodeLabs">
+        <div class="when">May 2026 to Jun 2026</div>
+        <div>
+          <h3>AI Intern</h3>
+          <p class="org">DecodeLabs</p>
+          <ul>
+            <li>Built a custom RAG system for document question answering using embeddings and a vector database.</li>
+            <li>Developed chatbots with NLP and large language models, and tuned prompts for relevance.</li>
+            <li>Worked on generative AI and intelligent automation projects with a team.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xrow" data-chunk="Experience: Parul University">
+        <div class="when">Nov 2024 to present</div>
+        <div>
+          <h3>Lab Technician, System Support Cell</h3>
+          <p class="org">Parul University, Vadodara</p>
+          <ul>
+            <li>Manage user accounts, permissions and organizational units in Active Directory.</li>
+            <li>Troubleshoot LAN, Wi-Fi and IP configuration, and resolve hardware and software faults.</li>
+            <li>Run system maintenance, software updates and security checks.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xrow" data-chunk="Experience: TCS-ION">
+        <div class="when">Jul 2025 to present</div>
+        <div>
+          <h3>System Operator, part-time</h3>
+          <p class="org">TCS-ION, LISP employee</p>
+          <ul>
+            <li>Operate and support exam-centre systems, networks and CCTV for government examinations, including invigilation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="label">What I work with</span><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="xrow" data-chunk="Skills: AI and ML">
+        <div class="when">AI / ML</div>
+        <p>Retrieval-augmented generation, large language models, NLP, prompt engineering, embeddings, vector databases, agentic AI</p>
+      </div>
+      <div class="xrow" data-chunk="Skills: Languages">
+        <div class="when">Languages</div>
+        <p>Python, C++, JavaScript, SQL</p>
+      </div>
+      <div class="xrow" data-chunk="Skills: Tools">
+        <div class="when">Tools</div>
+        <p>Git, GitHub Copilot, VS Code, Active Directory</p>
+      </div>
+      <div class="xrow" data-chunk="Skills: Systems and networking">
+        <div class="when">Systems</div>
+        <p>Linux, LAN and Wi-Fi troubleshooting, IP configuration, system security</p>
+      </div>
+      <div class="xrow" data-chunk="Interests">
+        <div class="when">Interested in</div>
+        <p>Native Windows and Android apps, NLP, LLMs, generative AI, data analysis</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="label">Where I studied</span><h2>Education</h2></div>
+    <div class="two">
+      <div class="edu" data-chunk="Education">
+        <div><strong>B.Tech, Computer Science and Engineering (AI)</strong><span class="mono">2023 to 2027</span></div>
+        <div><span>Parul University · CGPA 8.0 / 10</span></div>
+        <div><strong>Higher Secondary, Science</strong><span class="mono">2020 to 2023</span></div>
+        <div><span>VS Public School · 78%</span></div>
+        <div><strong>Secondary, Science</strong><span class="mono">2008 to 2020</span></div>
+        <div><span>Ultra Secondary School · 91%</span></div>
+      </div>
+      <div data-chunk="Certifications">
+        <p class="label" style="margin-bottom:12px">Certifications</p>
+        <ul class="certs">
+          <li>Computer Networks Fundamentals</li>
+          <li>Linux Fundamentals</li>
+          <li>System Security</li>
+          <li>Advanced Information Gathering</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="label">Get in touch</span><h2>Contact</h2></div>
+    <div class="contact-line">
+      <span class="email" id="email">rajchandegara21@gmail.com</span>
+      <button type="button" id="copy">Copy address</button>
+    </div>
+    <div class="links" id="links" hidden></div>
+  </section>
+
+  <footer>
+    <span>Raj Chandegara · Vadodara, India</span>
+    <span>Last updated December 2026</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Add your profile URLs here. Empty entries are not shown.
+  var LINKS = { GitHub: "", LinkedIn: "", LeetCode: "" };
+
+  var linksEl = document.getElementById("links");
+  Object.keys(LINKS).forEach(function (name) {
+    if (!LINKS[name]) return;
+    var a = document.createElement("a");
+    a.href = LINKS[name]; a.target = "_blank"; a.rel = "noopener"; a.textContent = name;
+    linksEl.appendChild(a); linksEl.hidden = false;
+  });
+
+  var copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", function () {
+    var text = document.getElementById("email").textContent;
+    function done(msg) { copyBtn.textContent = msg; setTimeout(function () { copyBtn.textContent = "Copy address"; }, 1800); }
+    function select() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("email"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done("Selected");
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done("Copied"); }, select);
+    } catch (e) { select(); }
+  });
+
+  // Retrieval demo: chunks come from the page's own [data-chunk] elements.
+  var STOP = {a:1,an:1,the:1,and:1,or:1,of:1,in:1,on:1,at:1,to:1,for:1,with:1,is:1,are:1,was:1,he:1,his:1,raj:1,what:1,where:1,who:1,does:1,did:1,has:1,have:1,how:1,about:1,me:1,my:1,i:1,s:1};
+  function stem(w) { return w.toLowerCase().replace(/(ing|ed|es|s)$/, function (m, s, i, str) { return str.length - m.length >= 3 ? "" : m; }); }
+  function words(t) { return (t.toLowerCase().match(/[a-z0-9+#]+/g) || []); }
+  function terms(t) { return words(t).filter(function (w) { return !STOP[w]; }).map(stem); }
+
+  var chunks = Array.prototype.map.call(document.querySelectorAll("[data-chunk]"), function (el) {
+    var text = el.textContent.replace(/\s+/g, " ").trim();
+    var label = el.getAttribute("data-chunk").replace(/&amp;/g, "&");
+    return { src: label, text: text, terms: terms(text + " " + label) };
+  });
+  var df = {};
+  chunks.forEach(function (c) { var seen = {}; c.terms.forEach(function (t) { if (!seen[t]) { seen[t] = 1; df[t] = (df[t] || 0) + 1; } }); });
+
+  var out = document.getElementById("results");
+  var input = document.getElementById("q");
+
+  function render(query) {
+    out.textContent = "";
+    var qt = terms(query);
+    var qset = {}; qt.forEach(function (t) { qset[t] = 1; });
+    var scored = chunks.map(function (c) {
+      var s = 0;
+      Object.keys(qset).forEach(function (t) {
+        var tf = c.terms.filter(function (x) { return x === t; }).length;
+        if (tf) s += (1 + Math.log(tf)) * Math.log(1 + chunks.length / (df[t] || 1));
+      });
+      return { c: c, s: s };
+    }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
+
+    if (!scored.length) {
+      var li0 = document.createElement("li");
+      var p0 = document.createElement("p");
+      p0.textContent = qt.length ? "No section matches those words. Try a skill, a tool or a place." : "Type a word such as python, networking or android.";
+      li0.appendChild(p0); out.appendChild(li0); return;
+    }
+    var top = scored[0].s;
+    scored.forEach(function (x) {
+      var li = document.createElement("li");
+      var row = document.createElement("div"); row.className = "row";
+      var src = document.createElement("span"); src.className = "label"; src.textContent = x.c.src;
+      var sc = document.createElement("span"); sc.className = "score";
+      var pct = Math.round((x.s / top) * 100);
+      var bar = document.createElement("span"); bar.className = "bar";
+      var fill = document.createElement("i"); fill.style.width = pct + "%"; bar.appendChild(fill);
+      sc.appendChild(bar); sc.appendChild(document.createTextNode((x.s / top).toFixed(2)));
+      row.appendChild(src); row.appendChild(sc);
+      var p = document.createElement("p");
+      var excerpt = x.c.text.length > 230 ? x.c.text.slice(0, 230).replace(/\s+\S*$/, "") + "..." : x.c.text;
+      excerpt.split(/([^A-Za-z0-9+#]+)/).forEach(function (piece) {
+        if (piece && qset[stem(piece)] && !STOP[piece.toLowerCase()]) {
+          var m = document.createElement("mark"); m.textContent = piece; p.appendChild(m);
+        } else { p.appendChild(document.createTextNode(piece)); }
+      });
+      li.appendChild(row); li.appendChild(p); out.appendChild(li);
+    });
+  }
+
+  document.getElementById("ask-form").addEventListener("submit", function (e) { e.preventDefault(); render(input.value); });
+  document.getElementById("chips").addEventListener("click", function (e) {
+    if (e.target.tagName === "BUTTON") { input.value = e.target.textContent; render(input.value); }
+  });
+  render(input.value);
+})();
+</script>
+</body>
+</html>
